@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#061323">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="J.A.R.V.I.S.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>J.A.R.V.I.S.</title>
+<style>
+:root{color-scheme:dark;--bg:#04101f;--panel:#091d32;--line:#12618a;--cyan:#51e6ff;--blue:#168bda;--muted:#8aa9bd}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#0b3454 0%,#06182a 38%,var(--bg) 75%);color:#eafaff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+main{max-width:760px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #164665;padding:8px 2px 16px}
+.brand{font-size:20px;letter-spacing:4px;font-weight:700;color:var(--cyan);text-shadow:0 0 16px #00bfff}.status{font-size:11px;color:#7cecff;letter-spacing:1.5px}
+.hero{text-align:center;padding:24px 0 18px}
+.core{width:154px;height:154px;border-radius:50%;margin:0 auto 15px;display:grid;place-items:center;position:relative;background:radial-gradient(circle,#0c3451 0 28%,#0a1c30 29% 44%,#0b3855 45% 48%,#06182b 50%);border:1px solid #2bbde9;box-shadow:0 0 18px #087cb8, inset 0 0 24px #0a6b9b}
+.core:before,.core:after{content:"";position:absolute;border:1px solid #36d8ff;border-radius:50%;inset:-9px;opacity:.65}.core:after{inset:-17px;border-style:dashed;opacity:.35;animation:spin 24s linear infinite}
+.arc{font-size:46px;color:#7cecff;text-shadow:0 0 20px #00c8ff;font-weight:200}
+@keyframes spin{to{transform:rotate(360deg)}}h1{font-size:21px;letter-spacing:3px;margin:6px 0;color:#d9f9ff} .sub{font-size:12px;color:var(--muted);letter-spacing:1.4px}
+.panel{background:linear-gradient(145deg,rgba(10,36,59,.92),rgba(5,19,34,.94));border:1px solid #155477;border-radius:16px;padding:15px;margin:13px 0;box-shadow:0 8px 30px #0004}
+.panel h2{font-size:12px;letter-spacing:2px;color:var(--cyan);margin:0 0 12px}
+#chat{height:210px;overflow:auto;display:flex;flex-direction:column;gap:9px}
+.msg{padding:10px 12px;border-radius:12px;max-width:90%;font-size:14px;line-height:1.45;white-space:pre-wrap}
+.bot{align-self:flex-start;background:#0b2b45;border:1px solid #14567a}.user{align-self:flex-end;background:#07527b;border:1px solid #168bc0}
+.entry{display:flex;gap:8px;margin-top:12px}.entry input{min-width:0;flex:1}
+input,textarea{width:100%;background:#041323;border:1px solid #1b5b7e;color:#effcff;border-radius:10px;padding:12px;font:inherit;outline:none}input:focus,textarea:focus{border-color:var(--cyan)}
+button{border:1px solid #168fc1;background:linear-gradient(135deg,#0b5b86,#07314e);color:#eaffff;border-radius:10px;padding:11px 14px;font-weight:650;font:inherit}button:active{transform:scale(.98)}button.primary{background:linear-gradient(135deg,#087eb4,#075079);box-shadow:0 0 15px #007db455}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.actions button{font-size:12px;padding:12px 6px}.row{display:flex;gap:8px}.row input{flex:1;min-width:0}.task{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid #12364e;font-size:14px}.task:last-child{border:0}.task input{width:18px;height:18px;accent-color:#16c6ef}.done{text-decoration:line-through;color:#7894a7}
+small,.hint{color:var(--muted);font-size:11px;line-height:1.5}.footer{text-align:center;padding:16px 4px;color:#65869d;font-size:10px;letter-spacing:1px}
+</style>
+</head>
+<body><main>
+<header><div class="brand">J.A.R.V.I.S.</div><div class="status">● SYSTÈME LOCAL</div></header>
+<section class="hero"><div class="core"><div class="arc">✧</div></div><h1>ASSISTANT PERSONNEL</h1><div class="sub" id="clock">INITIALISATION…</div></section>
+<section class="panel"><h2>INTERFACE DE CONVERSATION</h2><div id="chat"><div class="msg bot">Bonjour. Je suis J.A.R.V.I.S., votre assistant personnel. Je suis prêt à vous aider.</div></div><div class="entry"><input id="message" placeholder="Écrivez votre commande…" autocomplete="off"><button class="primary" id="send">Envoyer</button></div><div class="entry"><button id="mic">🎙 Parler</button><button id="speak">🔊 Lire la dernière réponse</button></div><p class="hint">Prototype gratuit : conversation de démonstration, dictée et lecture vocale selon les fonctions disponibles dans Safari. L’IA connectée sera ajoutée ensuite.</p></section>
+<section class="panel"><h2>COMMANDES RAPIDES</h2><div class="actions"><button data-cmd="Donne-moi un briefing de la journée.">Briefing</button><button data-cmd="Aide-moi à organiser mes tâches.">Organisation</button><button data-cmd="Aide-moi à rédiger un email professionnel.">Email</button></div></section>
+<section class="panel"><h2>MES TÂCHES</h2><div class="row"><input id="taskInput" placeholder="Ajouter une tâche…"><button id="addTask">＋</button></div><div id="tasks"></div></section>
+<section class="panel"><h2>NOTES PERSONNELLES</h2><textarea id="notes" rows="4" placeholder="Écrivez une note…"></textarea><p class="hint">Les notes et tâches sont enregistrées dans le stockage local de ce navigateur sur cet appareil.</p></section>
+<div class="footer">J.A.R.V.I.S. • PROTOTYPE IPHONE • VERSION GRATUITE</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function tick(){ $('clock').textContent=new Date().toLocaleString('fr-FR',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}).toUpperCase();}tick();setInterval(tick,30000);
+let lastReply="Bonjour. Je suis J.A.R.V.I.S., votre assistant personnel.";
+function addMsg(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;$('chat').appendChild(d);$('chat').scrollTop=$('chat').scrollHeight;}
+function reply(q){let a="Je vous écoute. Cette version est encore un prototype local : je peux enregistrer vos tâches et notes, lire mes réponses à voix haute et recevoir une dictée. La connexion à une intelligence artificielle complète sera ajoutée dans une prochaine version.";const s=q.toLowerCase();if(s.includes('bonjour')||s.includes('salut'))a="Bonjour. Ravi de vous retrouver. Que puis-je faire pour vous ?";else if(s.includes('heure')||s.includes('date'))a="Nous sommes le "+new Date().toLocaleString('fr-FR')+".";else if(s.includes('tâche')||s.includes('organis'))a="Vous pouvez ajouter vos tâches dans le panneau « Mes tâches ». Je pourrai ensuite vous aider à les prioriser lorsque l’IA sera connectée.";else if(s.includes('email')||s.includes('mail'))a="Bien sûr. Donnez-moi le destinataire, le sujet et les informations à transmettre. La rédaction intelligente sera disponible après connexion de l’IA.";lastReply=a;addMsg(a,'bot');}
+function send(){let q=$('message').value.trim();if(!q)return;addMsg(q,'user');$('message').value='';reply(q);}
+$('send').onclick=send;$('message').addEventListener('keydown',e=>{if(e.key==='Enter')send()});document.querySelectorAll('[data-cmd]').forEach(b=>b.onclick=()=>{$('message').value=b.dataset.cmd;send()});
+$('speak').onclick=()=>{if(!('speechSynthesis'in window)){alert("La lecture vocale n'est pas disponible dans ce navigateur.");return;}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(lastReply);u.lang='fr-FR';let vs=speechSynthesis.getVoices();let v=vs.find(x=>x.lang.startsWith('fr')&&/male|homme|thomas|henri/i.test(x.name))||vs.find(x=>x.lang.startsWith('fr'));if(v)u.voice=v;u.rate=.96;u.pitch=.88;speechSynthesis.speak(u)};
+let rec;if('webkitSpeechRecognition'in window||'SpeechRecognition'in window){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;rec=new SR();rec.lang='fr-FR';rec.interimResults=false;rec.onresult=e=>{$('message').value=e.results[0][0].transcript;send()};rec.onerror=()=>alert("Dictée indisponible. Vérifiez l’autorisation du microphone dans Safari.");}
+$('mic').onclick=()=>{if(!rec){alert("La dictée vocale n'est pas prise en charge ici. Essayez le micro du clavier iPhone.");return;}try{rec.start()}catch(e){}};
+let tasks=JSON.parse(localStorage.getItem('jarvis_tasks')||'[]');function renderTasks(){ $('tasks').innerHTML='';tasks.forEach((t,i)=>{let d=document.createElement('label');d.className='task';let c=document.createElement('input');c.type='checkbox';c.checked=t.done;c.onchange=()=>{tasks[i].done=c.checked;saveTasks()};let span=document.createElement('span');span.textContent=t.text;if(t.done)span.className='done';let del=document.createElement('button');del.textContent='×';del.style.marginLeft='auto';del.onclick=()=>{tasks.splice(i,1);saveTasks()};d.append(c,span,del);$('tasks').append(d)});}
+function saveTasks(){localStorage.setItem('jarvis_tasks',JSON.stringify(tasks));renderTasks()}
+$('addTask').onclick=()=>{let v=$('taskInput').value.trim();if(v){tasks.push({text:v,done:false});$('taskInput').value='';saveTasks()}};$('taskInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('addTask').click()});renderTasks();
+$('notes').value=localStorage.getItem('jarvis_notes')||'';$('notes').addEventListener('input',()=>localStorage.setItem('jarvis_notes',$('notes').value));
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>

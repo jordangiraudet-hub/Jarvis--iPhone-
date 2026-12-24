@@ -1,0 +1,9 @@
+{
+  "name": "J.A.R.V.I.S. Assistant Personnel",
+  "short_name": "J.A.R.V.I.S.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#04101f",
+  "theme_color": "#061323",
+  "description": "Prototype gratuit de J.A.R.V.I.S. pour iPhone"
+}
